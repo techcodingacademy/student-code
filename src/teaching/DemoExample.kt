@@ -5,7 +5,7 @@ import java.util.Arrays
 
 fun main(){
    val demo = DemoExample()
-//    val attendance = intArrayOf(1, 0, 1, 0, 0, 1, 1, 0)
+    val attendance = arrayOf(1, 0, 1, 0, 0, 1, 1, 0)
 //    demo.calculateEvenOrOdd(2026)
 //    println(5 xor 3)
 //    val result = demo.absentees(intArrayOf(1, 0, 1, 0))
@@ -19,7 +19,15 @@ fun main(){
 //    demo.iterationLogic()
 //    demo.skipTargetNum()
 //    demo.peramind(9)
-    demo.squareWithMiddle(5)
+   // demo.squareWithMiddle(5)
+    //println(demo.acceptValue())
+    //println("Check if index passed in is found:${demo.findAndElement(attendance,3)}")
+   // demo.createMatrix()
+    //demo.squareMatrix()
+//    println(demo.checkAlternatingBits(10))
+//    val array = BooleanArray(26)
+//    println("Boolean Array ${array.toMutableList()}")
+    println("Result ${demo.checkPang("thequickbrownfoxjumpsoverthelazydog")}")
 
 }
 class DemoExample {
@@ -154,7 +162,76 @@ class DemoExample {
         }
 
     }
+    fun acceptValue(){
+        println("Enter a number")
+        val acceptedValue = readln().toInt()
 
+        val newArray: MutableList<Int> = mutableListOf()
+        for (i in 0 until newArray.size){
+            newArray.add(acceptedValue)
+            println(newArray[i])
+        }
+    }
+
+    fun findAndElement(arr1: Array<Int>,index: Int): Int{
+       return arr1[0] + arr1.size * arr1[index]
+    }
+    fun createMatrix(){
+       val newList: MutableList<MutableList<Int>> = arrayListOf()// {{}}
+        println(newList)
+        println("Enter your numbers: ")
+        for (i in 0 until 2){
+            val rows: MutableList<Int> = arrayListOf()
+            for (i in 0 until 3){
+                val newNumbers = readln().toInt()
+                rows.add(newNumbers)
+            }
+            newList.add(rows)
+
+        }
+        println(newList)
+    }
+    fun squareMatrix(){
+        println("Enter a numbers: ")
+        val squareMat: MutableList<MutableList<Int>> = mutableListOf() // {}
+        for (i in 0 until 3){
+            val rowMat: MutableList<Int> = mutableListOf()
+            for (i in 0 until 3){
+                val scanner = readln().toInt()
+                rowMat.add(scanner)
+            }
+            squareMat.add(rowMat)
+        }
+        println(squareMat)
+    }
+    fun checkAlternatingBits(input: Int): Boolean {
+        val num = input xor (input shr 1)
+        return (num and (num + 1)) == 0
+    }
+
+    fun findDiagonalOrder(mat: Array<IntArray>): IntArray {
+        val newIntArray:IntArray = intArrayOf()
+        var count = 0
+        for (i in 0 until mat.size){
+            for (j in 0 until mat.size){
+
+                if (i == j || i + j == mat.size -2 || i+ j == mat.size -1 ){
+                    count ++
+                    newIntArray[count] = mat[i][j]
+                }
+            }
+        }
+        return newIntArray
+    }
+    fun checkPang(sentence: String): Boolean{
+         val booleanArray = BooleanArray(26)
+         for (char in sentence.chars()){
+             if (!(booleanArray[char - 'a'.code])){
+                 booleanArray[char - 'a'.code] = true
+             }
+         }
+         return booleanArray.size == 26
+    }
 }
 //bit manipulation
 
