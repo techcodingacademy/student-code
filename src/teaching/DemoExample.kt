@@ -27,8 +27,14 @@ fun main(){
 //    println(demo.checkAlternatingBits(10))
 //    val array = BooleanArray(26)
 //    println("Boolean Array ${array.toMutableList()}")
-    println("Result ${demo.checkPang("thequickbrownfoxjumpsoverthelazydog")}")
+   // println("Result ${demo.checkPang("thequickbrownfoxjumpsoverthelazydog")}")
 
+    println(demo.findInterger(intArrayOf(5,7,11,13,21),5))
+    demo.bitWiseOr(1,5)
+    //demo.checkEvenOrOdd(17)
+    demo.checkEvenOrOdd(12)
+    println("GCD OF num ${demo.findGcdOfNum(12,18)}")
+    println("Value of xor ${ demo.check(-1)}")
 }
 class DemoExample {
 
@@ -223,15 +229,102 @@ class DemoExample {
         }
         return newIntArray
     }
-    fun checkPang(sentence: String): Boolean{
-         val booleanArray = BooleanArray(26)
-         for (char in sentence.chars()){
-             if (!(booleanArray[char - 'a'.code])){
-                 booleanArray[char - 'a'.code] = true
-             }
-         }
-         return booleanArray.size == 26
+//    fun checkPang(sentence: String): Boolean{
+//         val storeBoolean = BooleanArray(26)
+//         var counter = 0
+//         for (ch in  sentence.indices){
+//             if (!storeBoolean[ch - 'a'.code]){
+//                 storeBoolean[ch - 'a'.code] = true
+//                 counter ++
+//             }
+//         }
+//         return counter == 26
+//    }
+    fun findGcd(a: Int, b: Int): Int {
+        return if (b == 0) {
+            a
+        } else {
+            findGcd(b, a % b)
+        }
     }
+
+    //5,7,11,13,21 .,5
+    fun findInterger(arr1: IntArray,k: Int): Int{
+       // val newArray = IntArray(arr1.size){0}
+        var counter = 0
+        for (i in arr1.indices){
+            if (arr1[i] > k){
+                counter ++
+            }
+        }
+        return counter
+    }
+
+    fun bitWiseOr(num1: Int,num2: Int){
+        println("BitWise demo ${num1 shl num2}")
+    }
+    fun checkEvenOrOdd(num: Int){
+        if (num and 1 == 0){
+            println("It is even $num")
+        }else{
+            println("It odd num $num")
+        }
+
+    }
+    fun findGcdOfNum(number1: Int,number2: Int): Int{
+        var gcd = 1
+        for (i in 2 until minOf(number1,number2)){
+           if (number1 % i == 0 && number2%i == 0){
+               gcd = i
+           }
+        }
+        return gcd
+    }
+//    fun findNumbers(nums: IntArray): Int {
+//
+//        val isEvenDigits = booleanArrayOf(false, false, true, false, true, false, true, false, true, false, true)
+//        var count = 0
+//        for (num in nums) {
+//            val digits = if (num == 0) 1 else (log10(num.toDouble()).toInt() + 1)
+//            if (isEvenDigits[digits]) {
+//                count++
+//            }
+//        }
+//        return count
+//    }
+
+    fun sortedSquares(nums: IntArray): IntArray {
+        val n = nums.size
+        val result = IntArray(n)
+        var left = 0
+        var right = n - 1
+        var position = n - 1
+
+        while (left <= right) {
+            var left = nums[left] * nums[left]
+            var right = nums[right] * nums[right]
+
+            if (left > right) {
+                result[position] = left
+                left++
+            } else {
+                result[position] = right
+                right--
+            }
+            position--
+        }
+
+        return result
+    }
+    fun check(number: Int): Int{
+        var xr = 0
+        for (i in 1..number){
+
+            xr = xr xor i
+        }
+        return xr
+    }
+
 }
 //bit manipulation
 
